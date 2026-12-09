@@ -1159,7 +1159,7 @@ async function sanitise(ctx, file, before, meta) {
     if (window.pdfjsLib) {
       try {
         var textAfter = 0;
-        var d1 = await window.pdfjsLib.getDocument({ data: outBytes }).promise;
+        var d1 = await window.pdfjsLib.getDocument({ data: outBytes.slice(0) }).promise;
         preserved.pagesAfter = d1.numPages;
         for (var p1 = 1; p1 <= d1.numPages; p1++) {
           var pg1 = await d1.getPage(p1);
