@@ -188,9 +188,169 @@
       "destination": "/index.html"
     },
     {
-      "source": "/pdf2go-alternative",       "destination": "/index.html"     },     {       "source": "/blog",       "destination": "/index.html"     },     {       "source": "/how-to-delete-pages-from-pdf",       "destination": "/index.html"     },     {       "source": "/how-to-compress-pdf-to-100kb",       "destination": "/index.html"     },     {       "source": "/how-to-merge-pdf-files",
+      "source": "/pdf2go-alternative",
       "destination": "/index.html"
-    }, { "source": "/how-to-split-pdf", "destination": "/index.html" }, { "source": "/how-to-rotate-pdf-pages", "destination": "/index.html" }, { "source": "/how-to-convert-pdf-to-word", "destination": "/index.html" }, { "source": "/how-to-edit-pdf", "destination": "/index.html" }, { "source": "/how-to-sign-pdf", "destination": "/index.html" }, { "source": "/how-to-submit-assignment-as-pdf", "destination": "/index.html" }
+    },
+    {
+      "source": "/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-delete-pages-from-pdf",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-compress-pdf-to-100kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-merge-pdf-files",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-split-pdf",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-rotate-pdf-pages",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-convert-pdf-to-word",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-edit-pdf",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-sign-pdf",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-to-submit-assignment-as-pdf",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bn/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/bn",
+      "destination": "/"
+    },
+    {
+      "source": "/da/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/da",
+      "destination": "/"
+    },
+    {
+      "source": "/de/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/de",
+      "destination": "/"
+    },
+    {
+      "source": "/es/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/es",
+      "destination": "/"
+    },
+    {
+      "source": "/fr/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/fr",
+      "destination": "/"
+    },
+    {
+      "source": "/hi/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/hi",
+      "destination": "/"
+    },
+    {
+      "source": "/it/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/it",
+      "destination": "/"
+    },
+    {
+      "source": "/ja/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/ja",
+      "destination": "/"
+    },
+    {
+      "source": "/nl/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/nl",
+      "destination": "/"
+    },
+    {
+      "source": "/no/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/no",
+      "destination": "/"
+    },
+    {
+      "source": "/sv/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/sv",
+      "destination": "/"
+    },
+    {
+      "source": "/zh/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/zh",
+      "destination": "/"
+    },
+    {
+      "source": "/ur/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/ur",
+      "destination": "/"
+    },
+    {
+      "source": "/pt/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/pt",
+      "destination": "/"
+    },
+    {
+      "source": "/ar/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/ar",
+      "destination": "/"
+    }
   ],
   "redirects": [
     {
