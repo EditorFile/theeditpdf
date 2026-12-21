@@ -812,6 +812,60 @@ if(r){
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
 </style>
+<style id="tep-design-rollout">
+/* Design rollout 2026-12-21: ivory/sand/charcoal/gold, reference-matched */
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+.topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:none}
+[data-theme="dark"] .topnav{background:rgba(28,26,22,.94)}
+.brand-name{font-weight:700;letter-spacing:-.01em}
+.nav-link{font-weight:550}
+.nav-link:hover{color:var(--accent-dark)}
+.usp-strip{background:transparent;border:none;color:var(--muted)}
+.hero{background:#f5f1ea;border-bottom:1px solid var(--line);max-width:none;padding:56px 24px 48px;text-align:center}
+[data-theme="dark"] .hero{background:var(--surface)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.04em;line-height:1.08;margin:0 auto 14px;color:var(--text);text-wrap:balance}
+.hero-sub{font-size:1.3rem;color:var(--muted);letter-spacing:-.02em}
+.crumbs{color:var(--muted);font-size:.9rem}
+.crumbs a{color:var(--accent-dark)}
+.btn{border-radius:11px;font-weight:650;min-height:48px;padding:12px 24px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.btn.primary{background:var(--gold);color:#1c1a16;border:1px solid var(--gold);box-shadow:0 5px 12px rgba(166,124,46,.18)}
+.btn.primary:hover{border-color:var(--accent);box-shadow:0 5px 16px rgba(28,26,22,.14);transform:translateY(-2px)}
+.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 2px 3px rgba(28,26,22,.07)}
+.btn.secondary:hover{border-color:var(--accent);transform:translateY(-2px)}
+.file-zone,.dropzone,.upload-zone{border:1.5px dashed #d8cbb2;border-radius:16px;background:#f5f1ea}
+[data-theme="dark"] .file-zone,[data-theme="dark"] .dropzone,[data-theme="dark"] .upload-zone{background:var(--surface)}
+.file-zone:hover,.dropzone:hover{border-color:var(--gold)}
+.dialog,.modal-card{border-radius:16px;border:1px solid var(--line)}
+.seo-content{max-width:760px;line-height:1.75}
+.seo-content h2{font-family:inherit;font-size:1.55rem;font-weight:750;letter-spacing:-.03em;margin:34px 0 12px}
+.seo-content h3{font-family:inherit;font-weight:700;letter-spacing:-.02em}
+.seo-content a{color:var(--accent-dark)}
+.geo-answer{border-radius:12px!important}
+.tool,.why-card,.guide-card,.compare-card,.trust-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.tool:hover,.guide-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 24px rgba(28,26,22,.08)}
+.tool h2,.tool h3{font-family:inherit;font-weight:750;letter-spacing:-.01em}
+.tools-title,.guides h2,.why h2,.steps h2{font-family:inherit;font-weight:800;letter-spacing:-.03em}
+.eyebrow{color:var(--accent-dark);font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+table{border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:10px 14px}
+th{background:#f5f1ea;font-weight:700}
+[data-theme="dark"] th{background:var(--surface)}
+.site-footer{border-top:1px solid var(--line)}
+@media (max-width:560px){.hero{padding:40px 18px 36px}.nav-center .nav-link{display:none}.nav-center .nav-drop{display:inline-block}.brand-name{display:none}.topnav{gap:8px;padding-left:12px;padding-right:12px}.nav-select{max-width:104px}.nav-right{gap:6px}}
+</style>
+<style id="tep-design-rollout-mobile">
+@media (max-width:640px){
+ .brand-name{display:inline!important;font-size:1rem}
+ .nav-right .nav-link{display:none}
+ .hero{padding:40px 18px 36px}
+ .hero h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+ .tools-grid,.popular-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+ .btn{min-height:52px}
+}
+</style>
+<style id="tep-design-rollout-lang-mobile">
+@media (max-width:640px){.topnav{flex-wrap:wrap;row-gap:6px}.nav-right{margin-left:auto}.nav-select{max-width:92px}canvas,img,table{max-width:100%}}
+</style>
 </head><body><main class="page"><nav class="topnav" aria-label="Main navigation"><a class="nav-brand" href="/hi/" aria-label="The Edit PDF home"><span class="brand-mark" aria-hidden="true"><img src="logo-transparent-96.png" alt="" width="64" height="64" /></span><span class="brand-name">The Edit PDF</span></a><div class="nav-center"><div class="nav-drop"><button class="nav-link nav-drop-btn" type="button" aria-haspopup="true"><span data-i18n="allTools">All Tools</span> <span class="caret" aria-hidden="true">▾</span></button><div class="nav-menu" role="menu"><a href="/hi/pdf-edit-kare" role="menuitem">PDF एडिट करें</a><a href="/hi/pdf-par-hastakshar-kare" role="menuitem">PDF साइन करें</a><a href="/hi/pdf-merge-kare" role="menuitem">PDF मर्ज करें</a><a href="/hi/pdf-split-kare" role="menuitem">PDF स्प्लिट करें</a><a href="/hi/pdf-ke-page-hataye" role="menuitem">पेज डिलीट करें</a><a href="/hi/pdf-ghumaye" role="menuitem">पेज रोटेट करें</a><a href="/hi/pdf-compress-kare" role="menuitem">PDF कंप्रेस करें</a><a href="/hi/pdf-surakshit-kare" role="menuitem">PDF प्रोटेक्ट करें</a><a href="/hi/pdf-unlock-kare" role="menuitem">PDF अनलॉक करें</a><a href="/hi/pdf-ki-tulna-kare" role="menuitem">PDF तुलना करें</a><a href="/hi/pdf-se-text-hataye" role="menuitem">PDF रिडैक्ट करें</a><a href="/hi/pdf-ko-jpg-me-badle" role="menuitem">PDF से JPG</a><a href="/hi/jpg-ko-pdf-me-badle" role="menuitem">इमेज से PDF</a><a href="/hi/pdf-ko-word-me-badle" role="menuitem">PDF से Word</a><a href="/hi/pdf-ko-powerpoint-me-badle" role="menuitem">PDF से PowerPoint</a><a href="/hi/pdf-ko-text-me-badle" role="menuitem">PDF से टेक्स्ट</a><a href="/hi/pdf-ocr" role="menuitem">OCR PDF</a><a href="/hi/pdf-ko-excel-me-badle" role="menuitem">PDF से Excel</a><a href="/hi/excel-ko-pdf-me-badle" role="menuitem">Excel से PDF</a><a href="/hi/pdf-par-watermark-lagaye" role="menuitem">PDF वॉटरमार्क</a><a href="/hi/pdf-me-page-number-lagaye" role="menuitem">पेज नंबर जोड़ें</a><a href="/hi/pdf-ko-theek-kare" role="menuitem">PDF रिपेयर करें</a><a href="/hi/pdf-metadata" role="menuitem">PDF मेटाडेटा</a><a href="/hi/powerpoint-ko-pdf-me-badle" role="menuitem">PowerPoint से PDF</a><a href="/hi/pdf-ko-pdfa-me-badle" role="menuitem">PDF से PDF/A</a><a href="/hi/scan-ko-pdf-me-badle" role="menuitem">स्कैन से PDF</a><a href="/hi/pdf-ko-markdown-me-badle" role="menuitem">PDF से Markdown</a><a href="/hi/pdf-ka-saransh-nikale" role="menuitem">PDF सारांश करें</a><a href="/hi/word-ko-pdf-me-badle" role="menuitem">Word से PDF</a><a href="/hi/html-ko-pdf-me-badle" role="menuitem">HTML से PDF</a><a href="/hi/pdf-ko-seedha-kare" role="menuitem">PDF सीधा करें</a><a href="/hi/bates-numbering" role="menuitem">Bates नंबरिंग</a><a href="/hi/pdf-ko-text-se-split-kare" role="menuitem">PDF टेक्स्ट से स्प्लिट करें</a><a href="/hi/pdf-ko-beech-se-split-kare" role="menuitem">PDF को आधा करें</a><a href="/hi/do-pdf-ke-page-milaye" role="menuitem">अल्टरनेट मिक्स PDF</a><a href="/hi/pdf-me-bookmark-banaye" role="menuitem">बुकमार्क बनाएं</a><a href="/hi/pdf-ko-ulta-kare" role="menuitem">PDF फ्लिप करें</a><a href="/hi/pdf-ka-naam-badle" role="menuitem">PDF रीनेम करें</a><a href="/hi/pdf-se-annotation-hataye" role="menuitem">एनोटेशन हटाएं</a><a href="/hi/pdf-ko-sugam-banaye" role="menuitem">एक्सेसिबिलिटी चेकर</a><a href="/hi/pdf-safety-scan-kare" role="menuitem">PDF सेफ्टी स्कैनर</a><a href="/hi/bade-pdf-ke-tools" role="menuitem">बड़ी PDF टूलकिट</a><a href="/hi/kanuni-pdf-tools" role="menuitem">लीगल PDF बंडल</a><a href="/hi/hastlikhit-ocr" role="menuitem">OCR हैंडराइटिंग</a><a href="/hi/pdf-anuvad-kare" role="menuitem">PDF अनुवाद करें</a></div></div><a class="nav-link" href="/hi/pdf-edit-kare" data-i18n="navEdit">Edit</a><a class="nav-link" href="/hi/pdf-compress-kare" data-i18n="navCompress">Compress</a><a class="nav-link" href="/hi/pdf-merge-kare" data-i18n="navMerge">Merge</a><a class="nav-link" href="/hi/pdf-par-hastakshar-kare" data-i18n="navSign">Sign</a><a class="nav-link" href="/hi/pdf-surakshit-kare" data-i18n="navProtect">Protect</a></div><div class="nav-right"><select class="nav-select" id="langSelect" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ja">日本語</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="it">Italiano</option><option value="zh">中文</option></select><button class="nav-icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.5A8 8 0 0 1 10.5 4 6.8 6.8 0 1 0 20 13.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a class="nav-link" href="/blog">ब्लॉग</a></div></nav><div class="usp-strip" aria-label="Key benefits"><span class="usp-item">🔒 <b>100% प्राइवेट</b> — फाइलें कभी आपका डिवाइस नहीं छोड़तीं</span><span class="usp-sep" aria-hidden="true">•</span><span class="usp-item">🆓 <b>हमेशा मुफ़्त</b> — हमारे सभी टूल्स, बिना लिमिट</span><span class="usp-sep" aria-hidden="true">•</span><span class="usp-item">⚡ <b>बिना साइनअप</b> — तुरंत शुरू करें</span></div><section class="hero"><h1>स्कैन को PDF में ऑनलाइन मुफ़्त बदलें</h1><nav class="crumbs" aria-label="Breadcrumb"><a href="/hi/">होम</a> &rsaquo; <span>स्कैन को PDF में बदलें</span></nav><section class="seo-content">
 <p class="geo-answer" style="background:#faf7ef;border:1px solid #e8e2d4;border-left:4px solid #b08d2e;border-radius:10px;padding:14px 18px;margin:0 0 18px"><strong>संक्षिप्त उत्तर:</strong> इस टूल से आप स्कैन किए गए पेजों को एक ही PDF फ़ाइल में जोड़ सकते हैं — जैसे स्कैनर या मोबाइल कैमरे से लिए गए दस्तावेज़। पेजों को क्रम में लगाएँ, सीधा करें और तैयार PDF डाउनलोड करें।</p>
 <p>सब कुछ आपके ब्राउज़र में होता है: आपकी फ़ाइल अपलोड नहीं होती, कोई साइन अप नहीं है और कोई वॉटरमार्क नहीं लगता। आप जो डाउनलोड करते हैं, वह आपकी ही फ़ाइल होती है — बिना किसी निशान या विज्ञापन के।</p>
