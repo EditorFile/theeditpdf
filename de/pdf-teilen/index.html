@@ -804,6 +804,60 @@ if(r){
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
 </style>
+<style id="tep-design-rollout">
+/* Design rollout 2026-12-21: ivory/sand/charcoal/gold, reference-matched */
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+.topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:none}
+[data-theme="dark"] .topnav{background:rgba(28,26,22,.94)}
+.brand-name{font-weight:700;letter-spacing:-.01em}
+.nav-link{font-weight:550}
+.nav-link:hover{color:var(--accent-dark)}
+.usp-strip{background:transparent;border:none;color:var(--muted)}
+.hero{background:#f5f1ea;border-bottom:1px solid var(--line);max-width:none;padding:56px 24px 48px;text-align:center}
+[data-theme="dark"] .hero{background:var(--surface)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.04em;line-height:1.08;margin:0 auto 14px;color:var(--text);text-wrap:balance}
+.hero-sub{font-size:1.3rem;color:var(--muted);letter-spacing:-.02em}
+.crumbs{color:var(--muted);font-size:.9rem}
+.crumbs a{color:var(--accent-dark)}
+.btn{border-radius:11px;font-weight:650;min-height:48px;padding:12px 24px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.btn.primary{background:var(--gold);color:#1c1a16;border:1px solid var(--gold);box-shadow:0 5px 12px rgba(166,124,46,.18)}
+.btn.primary:hover{border-color:var(--accent);box-shadow:0 5px 16px rgba(28,26,22,.14);transform:translateY(-2px)}
+.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 2px 3px rgba(28,26,22,.07)}
+.btn.secondary:hover{border-color:var(--accent);transform:translateY(-2px)}
+.file-zone,.dropzone,.upload-zone{border:1.5px dashed #d8cbb2;border-radius:16px;background:#f5f1ea}
+[data-theme="dark"] .file-zone,[data-theme="dark"] .dropzone,[data-theme="dark"] .upload-zone{background:var(--surface)}
+.file-zone:hover,.dropzone:hover{border-color:var(--gold)}
+.dialog,.modal-card{border-radius:16px;border:1px solid var(--line)}
+.seo-content{max-width:760px;line-height:1.75}
+.seo-content h2{font-family:inherit;font-size:1.55rem;font-weight:750;letter-spacing:-.03em;margin:34px 0 12px}
+.seo-content h3{font-family:inherit;font-weight:700;letter-spacing:-.02em}
+.seo-content a{color:var(--accent-dark)}
+.geo-answer{border-radius:12px!important}
+.tool,.why-card,.guide-card,.compare-card,.trust-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.tool:hover,.guide-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 24px rgba(28,26,22,.08)}
+.tool h2,.tool h3{font-family:inherit;font-weight:750;letter-spacing:-.01em}
+.tools-title,.guides h2,.why h2,.steps h2{font-family:inherit;font-weight:800;letter-spacing:-.03em}
+.eyebrow{color:var(--accent-dark);font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+table{border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:10px 14px}
+th{background:#f5f1ea;font-weight:700}
+[data-theme="dark"] th{background:var(--surface)}
+.site-footer{border-top:1px solid var(--line)}
+@media (max-width:560px){.hero{padding:40px 18px 36px}.nav-center .nav-link{display:none}.nav-center .nav-drop{display:inline-block}.brand-name{display:none}.topnav{gap:8px;padding-left:12px;padding-right:12px}.nav-select{max-width:104px}.nav-right{gap:6px}}
+</style>
+<style id="tep-design-rollout-mobile">
+@media (max-width:640px){
+ .brand-name{display:inline!important;font-size:1rem}
+ .nav-right .nav-link{display:none}
+ .hero{padding:40px 18px 36px}
+ .hero h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+ .tools-grid,.popular-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+ .btn{min-height:52px}
+}
+</style>
+<style id="tep-design-rollout-lang-mobile">
+@media (max-width:640px){.topnav{flex-wrap:wrap;row-gap:6px}.nav-right{margin-left:auto}.nav-select{max-width:92px}canvas,img,table{max-width:100%}}
+</style>
 </head><body><main class="page"><nav class="topnav" aria-label="Main navigation"><a class="nav-brand" href="/de/" aria-label="The Edit PDF home"><span class="brand-mark" aria-hidden="true"><img src="logo-transparent-96.png" alt="" width="64" height="64" /></span><span class="brand-name">The Edit PDF</span></a><div class="nav-center"><div class="nav-drop"><button class="nav-link nav-drop-btn" type="button" aria-haspopup="true"><span data-i18n="allTools">All Tools</span> <span class="caret" aria-hidden="true">▾</span></button><div class="nav-menu" role="menu"><a href="/de/pdf-bearbeiten" role="menuitem">PDF bearbeiten</a><a href="/de/pdf-unterschreiben" role="menuitem">PDF signieren</a><a href="/de/pdf-zusammenfuehren" role="menuitem">PDFs zusammenführen</a><a href="/de/pdf-teilen" role="menuitem">PDF teilen</a><a href="/de/pdf-seiten-loeschen" role="menuitem">Seiten löschen</a><a href="/de/pdf-drehen" role="menuitem">Seiten drehen</a><a href="/de/pdf-komprimieren" role="menuitem">PDF komprimieren</a><a href="/de/pdf-schuetzen" role="menuitem">PDF schützen</a><a href="/de/pdf-entsperren" role="menuitem">PDF entsperren</a><a href="/de/pdf-vergleichen" role="menuitem">PDFs vergleichen</a><a href="/de/pdf-schwaerzen" role="menuitem">PDF schwärzen</a><a href="/de/pdf-in-jpg-umwandeln" role="menuitem">PDF zu JPG</a><a href="/de/jpg-in-pdf-umwandeln" role="menuitem">Bilder zu PDF</a><a href="/de/pdf-in-word-umwandeln" role="menuitem">PDF zu Word</a><a href="/de/pdf-in-powerpoint-umwandeln" role="menuitem">PDF zu PowerPoint</a><a href="/de/pdf-in-text-umwandeln" role="menuitem">PDF zu Text</a><a href="/de/ocr-pdf" role="menuitem">OCR-PDF</a><a href="/de/pdf-in-excel-umwandeln" role="menuitem">PDF zu Excel</a><a href="/de/excel-in-pdf-umwandeln" role="menuitem">Excel zu PDF</a><a href="/de/pdf-wasserzeichen" role="menuitem">PDF-Wasserzeichen</a><a href="/de/pdf-seitenzahlen" role="menuitem">Seitenzahlen hinzufügen</a><a href="/de/pdf-reparieren" role="menuitem">PDF reparieren</a><a href="/de/pdf-metadaten" role="menuitem">PDF-Metadaten</a><a href="/de/word-in-pdf-umwandeln" role="menuitem">Word zu PDF</a><a href="/de/html-in-pdf-umwandeln" role="menuitem">HTML zu PDF</a><a href="/de/pdf-gerade-ausrichten" role="menuitem">PDF entzerren</a><a href="/de/bates-nummerierung" role="menuitem">Bates-Nummerierung</a><a href="/de/pdf-nach-text-teilen" role="menuitem">PDF nach Text teilen</a><a href="/de/pdf-in-der-mitte-teilen" role="menuitem">PDF in der Mitte teilen</a><a href="/de/pdf-seiten-mischen" role="menuitem">PDFs abwechselnd mischen</a><a href="/de/pdf-lesezeichen-erstellen" role="menuitem">Lesezeichen erstellen</a><a href="/de/pdf-spiegeln" role="menuitem">PDF spiegeln</a><a href="/de/pdf-umbenennen" role="menuitem">PDF umbenennen</a><a href="/de/pdf-anmerkungen-entfernen" role="menuitem">Anmerkungen entfernen</a><a href="/de/pdf-barrierefreiheit" role="menuitem">Barrierefreiheit prüfen</a><a href="/de/pdf-sicherheitscheck" role="menuitem">PDF-Sicherheitsscanner</a><a href="/de/grosse-pdf-dateien" role="menuitem">Toolkit für große PDFs</a><a href="/de/rechtliche-pdf-tools" role="menuitem">Juristisches PDF-Bundle</a><a href="/de/handschrift-ocr" role="menuitem">OCR-Handschrift</a><a href="/de/pdf-uebersetzen" role="menuitem">PDF übersetzen</a><a href="/de/powerpoint-in-pdf-umwandeln" role="menuitem">PowerPoint zu PDF</a><a href="/de/pdf-in-pdf-a-umwandeln" role="menuitem">PDF zu PDF/A</a><a href="/de/scannen-in-pdf" role="menuitem">Scan zu PDF</a><a href="/de/pdf-in-markdown-umwandeln" role="menuitem">PDF zu Markdown</a><a href="/de/pdf-zusammenfassen" role="menuitem">PDF zusammenfassen</a></div></div><a class="nav-link" href="/de/pdf-bearbeiten" data-i18n="navEdit">Edit</a><a class="nav-link" href="/de/pdf-komprimieren" data-i18n="navCompress">Compress</a><a class="nav-link" href="/de/pdf-zusammenfuehren" data-i18n="navMerge">Merge</a><a class="nav-link" href="/de/pdf-unterschreiben" data-i18n="navSign">Sign</a><a class="nav-link" href="/de/pdf-schuetzen" data-i18n="navProtect">Protect</a></div><div class="nav-right"><select class="nav-select" id="langSelect" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ja">日本語</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="it">Italiano</option><option value="zh">中文</option></select><button class="nav-icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.5A8 8 0 0 1 10.5 4 6.8 6.8 0 1 0 20 13.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a class="nav-link" href="/blog">Blog</a></div></nav><div class="usp-strip" aria-label="Key benefits"><span class="usp-item">🔒 <b>100 % privat</b> — Dateien verlassen Ihr Gerät nie</span><span class="usp-sep" aria-hidden="true">•</span><span class="usp-item">🆓 <b>Für immer kostenlos</b> — alle unsere Tools, ohne Limits</span><span class="usp-sep" aria-hidden="true">•</span><span class="usp-item">⚡ <b>Keine Anmeldung</b> — sofort loslegen</span></div><section class="hero"><h1>PDF online kostenlos teilen</h1><nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">Startseite</a> &rsaquo; <span>PDF teilen</span></nav><section class="seo-content">
 <p class="geo-answer" style="background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid #b08d2e;border-radius:10px;padding:14px 18px;margin:0 0 18px"><strong>Kurzantwort:</strong> Mit diesem Tool teilst du eine PDF-Datei in einzelne Seiten oder in Seitenbereiche deiner Wahl auf. Extrahiere zum Beispiel nur das eine Kapitel, das du weitergeben möchtest, oder zerlege ein großes Dokument in handliche Einzeldokumente.</p>
 <p>Die Aufteilung erfolgt vollständig in deinem Browser: Deine Datei wird nicht hochgeladen, es gibt keine Anmeldung und kein Wasserzeichen. Die entstehenden Seiten behalten Text, Bilder und Formatierung des Originals.</p>
