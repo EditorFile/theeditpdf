@@ -361,10 +361,32 @@ progressText.textContent='Adding image '+(i+1)+' of '+images.length+'…';
 progressFill.style.width=Math.round(i/images.length*100)+'%';
 var buf=await images[i].file.arrayBuffer();
 var img,dim;
-if(images[i].file.type==='image/png'){
+/* Sniff the bytes, not the MIME type: pdf-lib can only embed PNG/JPEG,
+ * so WebP (accepted by the picker) must be decoded by the browser and
+ * re-encoded as PNG first — embedJpg on WebP throws "SOI not found". */
+var head=new Uint8Array(buf.slice(0,4));
+if(head[0]===0x89&&head[1]===0x50&&head[2]===0x4E&&head[3]===0x47){
 img=await doc.embedPng(buf);
-}else{
+}else if(head[0]===0xFF&&head[1]===0xD8){
 img=await doc.embedJpg(buf);
+}else{
+var bmp=null;
+if(window.createImageBitmap){try{bmp=await createImageBitmap(images[i].file);}catch(e){bmp=null;}}
+if(!bmp){
+bmp=await new Promise(function(res,rej){
+var im=new Image();
+im.onload=function(){res(im);};
+im.onerror=function(){rej(new Error('Could not decode '+images[i].file.name+' — please convert it to PNG or JPG first.'));};
+im.src=images[i].url;
+});
+}
+var cv=document.createElement('canvas');
+cv.width=bmp.width||bmp.naturalWidth;cv.height=bmp.height||bmp.naturalHeight;
+cv.getContext('2d').drawImage(bmp,0,0);
+if(bmp.close)bmp.close();
+var pngBlob=await new Promise(function(r){cv.toBlob(r,'image/png');});
+if(!pngBlob)throw new Error('Could not decode '+images[i].file.name+' — please convert it to PNG or JPG first.');
+img=await doc.embedPng(await pngBlob.arrayBuffer());
 }
 dim=img.scale(1);
 var page;

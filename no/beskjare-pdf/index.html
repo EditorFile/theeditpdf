@@ -325,7 +325,7 @@ th{background:#f5f1ea;font-weight:700}
 <style id="tep-design-rollout-lang-mobile">
 @media (max-width:640px){.topnav{flex-wrap:wrap;row-gap:6px}.nav-right{margin-left:auto}.nav-select{max-width:92px}canvas,img,table{max-width:100%}}
 </style>
-</head>
+<style id="tep-audit-fixes">[data-theme="dark"] .topnav{background:rgba(28,25,20,.94)}[data-theme="dark"] .tep-welcome{background:#2a251b;color:#f3ead8}[data-theme="dark"] .tep-welcome-title{color:#f3ead8}.nav-menu{max-height:80vh;overflow-y:auto}@media (max-width:760px){.topnav{flex-wrap:wrap}.nav-center{order:3;flex-basis:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.nav-center .nav-link{display:inline-flex}.nav-menu{left:0;transform:none;width:min(92vw,480px)}}</style></head>
 <body>
 <nav class="topnav" aria-label="Main navigation">
 <a class="nav-brand" href="/no/" aria-label="The Edit PDF home"><img src="logo-transparent-96.png" alt="" width="40" height="40" /><span>The Edit PDF</span></a>
@@ -525,7 +525,7 @@ function updatePreview(){
 async function renderPreview(){
   if(!pdfBytes||!window.pdfjsLib)return;
   try{
-    pdfjsDoc=await window.pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
+    pdfjsDoc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:pdfBytes.slice()}).promise;
     var page=await pdfjsDoc.getPage(1);
     var viewport=page.getViewport({scale:1.5});
     var ctx=previewCanvas.getContext("2d");

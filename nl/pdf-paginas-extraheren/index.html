@@ -576,7 +576,7 @@ async function renderThumbnails(){
     }
     thumbNote.style.display="block";
     thumbNote.textContent="Rendering thumbnails…";
-    var doc=await window.pdfjsLib.getDocument({data:srcBytes.slice()}).promise;
+    var doc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:srcBytes.slice()}).promise;
     var chips=chipsBox.querySelectorAll(".chip");
     for(var i=0;i<chips.length;i++){
       try{

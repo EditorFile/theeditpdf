@@ -384,7 +384,7 @@ th{background:#f5f1ea;font-weight:700}
 <div class="field">
 <label>Content handling</label>
 <div class="radio-row">
-<label><input type="radio" name="resizeMode" value="keep" checked> <span><strong>Keep content position</strong> — vector text stays selectable; content may leave margins or clip if the new page is smaller.</span></label>
+<label><input type="radio" name="resizeMode" value="keep" checked> <span><strong>Keep vector content</strong> — text stays selectable; if the new page is smaller, content is scaled down proportionally and centred so nothing is clipped.</span></label>
 <label><input type="radio" name="resizeMode" value="scale"> <span><strong>Scale content to fit</strong> — each page is scaled to fill the new size exactly (pages become images, text no longer selectable).</span></label>
 </div>
 </div>
@@ -575,7 +575,7 @@ function baseName(){return fileName||"document";}
 /* ---------- pdf.js helpers ---------- */
 function loadPdfJs(){
   if(!window.pdfjsLib)return Promise.reject(new Error("pdf.js failed to load"));
-  return window.pdfjsLib.getDocument({data:fileBytes}).promise;
+  return window.pdfjsLib.getDocument({isEvalSupported:false,data:fileBytes}).promise;
 }
 function renderPage(doc,pageNum,dpi){
   return doc.getPage(pageNum).then(function(page){
@@ -1265,12 +1265,35 @@ function doResize(){
   e.btn.disabled=true;
   if(mode==="keep"){
     setProgress(e,20,"Resizing pages…");
+    var scaledPages=0;
     PDFLib.PDFDocument.load(fileBytes).then(function(doc){
-      doc.getPages().forEach(function(p){p.setSize(tw,th);});
+      doc.getPages().forEach(function(p){
+        var s=p.getSize();
+        /* Never clip: shrink content proportionally if the new page is
+         * smaller in either dimension (vector text stays selectable);
+         * a larger page keeps content at its original size. Centre it. */
+        var sc=Math.min(1,tw/s.width,th/s.height);
+        var dx=(tw-s.width*sc)/2,dy=(th-s.height*sc)/2;
+        if(sc<1){p.scaleContent(sc,sc);try{p.scaleAnnotations(sc,sc);}catch(err){}scaledPages++;}
+        if(dx||dy){
+          p.translateContent(dx,dy);
+          /* translateContent does not move annotations; shift their rects. */
+          try{
+            var annots=p.node.Annots&&p.node.Annots();
+            if(annots)annots.asArray().forEach(function(ref){
+              var a=doc.context.lookup(ref);
+              var r=a&&a.get(PDFLib.PDFName.of("Rect"));
+              if(r&&r.asArray){var v=r.asArray().map(function(n){return n.asNumber();});
+                a.set(PDFLib.PDFName.of("Rect"),doc.context.obj([v[0]+dx,v[1]+dy,v[2]+dx,v[3]+dy]));}
+            });
+          }catch(err){}
+        }
+        p.setSize(tw,th);
+      });
       setProgress(e,70,"Saving…");
       return doc.save();
     }).then(function(bytes){
-      showResult(e,"All pages resized (content position kept, vector text preserved).",bytes,baseName()+"-resized.pdf");
+      showResult(e,"All pages resized (vector text preserved"+(scaledPages?"; content scaled down on "+scaledPages+" page(s) so nothing is clipped":"; content kept at original size, centred")+").",bytes,baseName()+"-resized.pdf");
     }).catch(function(err){
       showError(e,"Resize failed: "+(err&&err.message?err.message:err));
     }).finally(function(){e.btn.disabled=false;});

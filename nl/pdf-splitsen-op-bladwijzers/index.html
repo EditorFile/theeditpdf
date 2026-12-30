@@ -616,7 +616,7 @@ async function handleFile(file){
     if(!window.pdfjsLib)throw new Error("The PDF engine could not load. Check your connection and try again.");
     srcBytes=new Uint8Array(await file.arrayBuffer());
     srcName=file.name;
-    var pdfDoc=await window.pdfjsLib.getDocument({data:srcBytes.slice()}).promise;
+    var pdfDoc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:srcBytes.slice()}).promise;
     totalPages=pdfDoc.numPages;
     fileInfo.textContent="📑 "+file.name+" · "+totalPages+" page"+(totalPages===1?"":"s")+" · "+fmt(srcBytes.length);
     setProgress("Reading bookmarks…");

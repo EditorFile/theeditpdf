@@ -482,7 +482,7 @@ async function handleFile(file){
   try{
     srcBytes=new Uint8Array(await file.arrayBuffer());
     srcName=file.name;
-    var doc=await window.pdfjsLib.getDocument({data:srcBytes.slice()}).promise;
+    var doc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:srcBytes.slice()}).promise;
     totalPages=doc.numPages;
     fileInfo.textContent="📄 "+file.name+" · "+totalPages+" page"+(totalPages===1?"":"s")+" · "+fmt(file.size);
     setProgress("Ready — click Extract Images.");
@@ -517,7 +517,7 @@ extractBtn.addEventListener("click",async function(){
   try{
     if(!window.pdfjsLib) throw new Error("The PDF engine could not load. Check your connection and try again.");
     var OPS=window.pdfjsLib.OPS;
-    var doc=await window.pdfjsLib.getDocument({data:srcBytes.slice()}).promise;
+    var doc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:srcBytes.slice()}).promise;
     var byHash={};
     var skipped=0, dupCount=0;
     for(var p=1;p<=doc.numPages;p++){

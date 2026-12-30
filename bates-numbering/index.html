@@ -202,7 +202,7 @@ function applyLang(l,persist){
   var s=document.getElementById("langSelect");if(s&&s.value!==l){s.value=l}
   if(persist!==false){store("tep-lang",l);}
 }
-function init(){cacheOrig();var sel=document.getElementById("langSelect");if(sel){sel.addEventListener("change",function(){applyLang(sel.value)})}var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){q=null}if(q&&["en","es","fr","de","pt","ar","hi","bn","ur"].indexOf(q)>=0){applyLang(q,false)}else{applyLang(read("tep-lang")||"en")}}
+function init(){cacheOrig();var sel=document.getElementById("langSelect");if(sel){sel.addEventListener("change",function(){var v=sel.value;if(["da","it","ja","nl","no","sv","zh"].indexOf(v)>-1){location.href="/"+v+"/";return}applyLang(v)})}var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){q=null}if(q&&["en","es","fr","de","pt","ar","hi","bn","ur"].indexOf(q)>=0){applyLang(q,false)}else{applyLang(read("tep-lang")||"en")}}
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init)}else{init()}
 }();
 </script>
@@ -269,7 +269,7 @@ button,.btn{border-radius:11px}
 <body>
 <header class="top">
   <a class="logo" href="https://theeditpdf.com">The<span>Edit</span>PDF</a>
-  <nav><a href="https://theeditpdf.com/pdf-editor" data-i18n="ctaEdit">Edit a PDF — it's free</a><a href="https://theeditpdf.com/split-pdf">Split PDF</a><a href="/blog">Guides</a><select id="langSelect" class="langselect" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ur">اردو</option></select></nav>
+  <nav><a href="https://theeditpdf.com/pdf-editor" data-i18n="ctaEdit">Edit a PDF — it's free</a><a href="https://theeditpdf.com/split-pdf">Split PDF</a><a href="/blog">Guides</a><select id="langSelect" class="langselect" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="da">Dansk</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="no">Norsk</option><option value="sv">Svenska</option><option value="zh">中文</option></select></nav>
 </header>
 <div class="badges">
   <span class="badge" data-i18n="badgePrivate">🔒 100% Private — files never leave your device</span>
@@ -415,10 +415,27 @@ async function stampPdf(bytes,opts,lib){
     labels.push(label);
     var page=doc.getPage(i);
     var size=page.getSize();
-    var tw=font.widthOfTextAtSize(label,fontSize);
-    var x=(pos.h==="left")?margin:(pos.h==="center")?(size.width-tw)/2:size.width-margin-tw;
     var y=(pos.v==="top")?size.height-margin-fontSize:margin;
-    page.drawText(label,{x:x,y:y,size:fontSize,font:font,color:lib.rgb(0,0,0)});
+    try{
+      var tw=font.widthOfTextAtSize(label,fontSize);
+      var x=(pos.h==="left")?margin:(pos.h==="center")?(size.width-tw)/2:size.width-margin-tw;
+      page.drawText(label,{x:x,y:y,size:fontSize,font:font,color:lib.rgb(0,0,0)});
+    }catch(e){
+      /* Non-WinAnsi label (Urdu/Hindi/Bengali/CJK prefix): Helvetica cannot
+       * encode it, so stamp a canvas-rendered image instead of crashing. */
+      if(typeof document==="undefined") throw new Error("This Bates prefix contains characters the stamp font cannot encode: "+label);
+      var scale=4,cv=document.createElement("canvas"),cx=cv.getContext("2d");
+      cx.font="600 "+(fontSize*scale)+"px sans-serif";
+      var tw2=Math.ceil(cx.measureText(label).width);
+      cv.width=tw2+8;cv.height=Math.ceil(fontSize*scale*1.5);
+      cx=cv.getContext("2d");cx.font="600 "+(fontSize*scale)+"px sans-serif";
+      cx.fillStyle="#000";cx.textBaseline="middle";cx.fillText(label,4,cv.height/2);
+      var png=await new Promise(function(r){cv.toBlob(r,"image/png");});
+      var img=await doc.embedPng(await png.arrayBuffer());
+      var wpt=cv.width/scale,hpt=cv.height/scale;
+      var xi=(pos.h==="left")?margin:(pos.h==="center")?(size.width-wpt)/2:size.width-margin-wpt;
+      page.drawImage(img,{x:xi,y:y-(hpt-fontSize)/2,width:wpt,height:hpt});
+    }
   }
   var out=await doc.save();
   return {bytes:out,count:count,first:labels[0]||null,last:labels[labels.length-1]||null,labels:labels};

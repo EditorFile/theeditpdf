@@ -194,7 +194,7 @@ th{background:#f5f1ea;font-weight:700}
  .btn{min-height:52px}
 }
 </style>
-</head>
+<style id="tep-audit-fixes">[data-theme="dark"] .topnav{background:rgba(28,25,20,.94)}[data-theme="dark"] .tep-welcome{background:#2a251b;color:#f3ead8}[data-theme="dark"] .tep-welcome-title{color:#f3ead8}.nav-menu{max-height:80vh;overflow-y:auto}@media (max-width:760px){.topnav{flex-wrap:wrap}.nav-center{order:3;flex-basis:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.nav-center .nav-link{display:inline-flex}.nav-menu{left:0;transform:none;width:min(92vw,480px)}}</style></head>
 <body>
 <nav class="topnav" aria-label="Main navigation">
 <a class="nav-brand" href="/" aria-label="The Edit PDF home"><img src="logo-transparent-96.png" alt="" width="40" height="40" /><span>The Edit PDF</span></a>
@@ -206,7 +206,7 @@ th{background:#f5f1ea;font-weight:700}
 <a class="nav-link" href="/pdf-editor">Edit</a><a class="nav-link" href="/compress-pdf">Compress</a><a class="nav-link" href="/merge-pdf">Merge</a><a class="nav-link" href="/sign-pdf">Sign</a><a class="nav-link" href="/crop-pdf">Crop</a>
 <a class="nav-link" href="/blog">Guides</a></div>
 <div class="nav-right">
-<select class="nav-select" id="langSelect" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ur">اردو</option></select>
+<select class="nav-select" id="langSelect" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="da">Dansk</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="no">Norsk</option><option value="sv">Svenska</option><option value="zh">中文</option></select>
 </div>
 </nav>
 
@@ -391,7 +391,7 @@ function updatePreview(){
 async function renderPreview(){
   if(!pdfBytes||!window.pdfjsLib)return;
   try{
-    pdfjsDoc=await window.pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
+    pdfjsDoc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:pdfBytes.slice()}).promise;
     var page=await pdfjsDoc.getPage(1);
     var viewport=page.getViewport({scale:1.5});
     var ctx=previewCanvas.getContext("2d");

@@ -998,7 +998,7 @@ async function openBuilder(){
   }
   try{
     if(!pdfjsDoc){
-      pdfjsDoc=await window.pdfjsLib.getDocument({data:srcBytes.slice()}).promise;
+      pdfjsDoc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:srcBytes.slice()}).promise;
       builderPageCount=pdfjsDoc.numPages;
       builderPage=0;
     }

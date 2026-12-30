@@ -492,7 +492,7 @@ function loadFile(file){
     srcName=file.name.replace(/\.pdf$/i,"")+"-organized.pdf";
     fileInfo.textContent="📄 "+file.name+" • "+fmt(file.size);
     if(!window.pdfjsLib){ showToast("PDF engine could not load. Check your connection.",true); progress.textContent=""; return; }
-    window.pdfjsLib.getDocument({data:srcBytes.slice()}).promise.then(function(doc){
+    window.pdfjsLib.getDocument({isEvalSupported:false,data:srcBytes.slice()}).promise.then(function(doc){
       pdfjsDoc=doc;
       originalPages=[]; pages=[];
       for(var i=0;i<doc.numPages;i++){ originalPages.push({src:i,rot:0}); pages.push({src:i,rot:0}); }

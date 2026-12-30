@@ -330,7 +330,7 @@ function applyLang(l,persist){
   var s=document.getElementById("langSelect");if(s&&s.value!==l){s.value=l}
   if(persist!==false){store("tep-lang",l);}
 }
-function init(){cacheOrig();var sel=document.getElementById("langSelect");if(sel){sel.addEventListener("change",function(){applyLang(sel.value)})}var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){q=null}if(q&&["en","es","fr","de","pt","ar","hi","bn","ur"].indexOf(q)>=0){applyLang(q,false)}else{applyLang((location.pathname.match(/^\/([a-z]{2})(?:\/|$)/)||[])[1]||read("tep-lang")||"en")}}
+function init(){cacheOrig();var sel=document.getElementById("langSelect");if(sel){sel.addEventListener("change",function(){var v=sel.value;if(["da","it","ja","nl","no","sv","zh"].indexOf(v)>-1){location.href="/"+v+"/";return}applyLang(v)})}var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){q=null}if(q&&["en","es","fr","de","pt","ar","hi","bn","ur"].indexOf(q)>=0){applyLang(q,false)}else{applyLang((location.pathname.match(/^\/([a-z]{2})(?:\/|$)/)||[])[1]||read("tep-lang")||"en")}}
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init)}else{init()}
 }();
 </script>

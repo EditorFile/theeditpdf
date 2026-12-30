@@ -433,7 +433,7 @@ results.style.display='none';pngGrid.innerHTML='';pngs=[];
 try{
 if(!window.pdfjsLib)throw new Error('PDF engine could not load. Check your connection and try again.');
 var buf=await file.arrayBuffer();
-var doc=await window.pdfjsLib.getDocument({data:buf}).promise;
+var doc=await window.pdfjsLib.getDocument({isEvalSupported:false,data:buf}).promise;
 var total=doc.numPages;
 for(var p=1;p<=total;p++){
 progressText.textContent='Rendering page '+p+' of '+total+'…';
